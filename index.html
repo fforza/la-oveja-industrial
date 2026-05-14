@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Oveja Industrial — Soluciones de Pintura y Mantenimiento</title>
+<meta name="description" content="Especialistas en pintura industrial, impermeabilización y mantenimiento. Respuesta rápida y calidad garantizada.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:#fafafa;color:#18181b;overflow-x:hidden;line-height:1.625}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding:24px 0;transition:all .3s;background:transparent}
+header.scrolled{background:rgba(9,9,11,.95);padding:16px 0;backdrop-filter:blur(12px)}
+header .inner{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+header .logo{display:flex;align-items:center;gap:12px;cursor:pointer}
+header .logo img{width:40px;height:40px;border-radius:8px;object-fit:cover;border:1px solid #27272a}
+header .logo span{font-size:1.25rem;font-weight:700;letter-spacing:-.025em;color:#fff}
+header nav{display:flex;align-items:center;gap:32px}
+header nav a{font-size:.875rem;font-weight:500;color:#a1a1aa;text-decoration:none;transition:color .2s;cursor:pointer}
+header nav a:hover{color:#f97316}
+header .btn-contact{display:inline-flex;align-items:center;gap:8px;background:#f97316;color:#fff;padding:10px 24px;border-radius:999px;font-size:.875rem;font-weight:600;text-decoration:none;transition:all .2s;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+header .btn-contact:hover{background:#fb923c}
+header .btn-contact svg{width:16px;height:16px}
+
+/* Hero */
+.hero{min-height:100dvh;display:flex;align-items:center;justify-content:center;background:#09090b;overflow:hidden;position:relative;padding-top:80px}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg .gradient{position:absolute;inset:0;background:radial-gradient(circle at top right, rgba(39,39,42,.4), #09090b, #09090b)}
+.hero-bg .image{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1504307651254-35680f356f58?q=80&w=2070&auto=format&fit=crop') center/cover;opacity:.1;mix-blend-mode:overlay}
+.hero-bg .fade{position:absolute;bottom:0;left:0;right:0;height:128px;background:linear-gradient(to top,#fafafa,transparent);z-index:10}
+.hero-content{position:relative;z-index:10;max-width:1280px;margin:0 auto;padding:0 24px;width:100%}
+.hero-text{max-width:768px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;background:rgba(24,24,27,.5);border:1px solid #27272a;color:#f97316;font-size:.875rem;font-weight:500;margin-bottom:24px;backdrop-filter:blur(4px)}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#f97316;position:relative}
+.hero-badge .dot::before{content:'';position:absolute;inset:0;border-radius:50%;background:#fb923c;animation:pulse 2s cubic-bezier(.4,0,.6,1) infinite}
+@keyframes pulse{50%{opacity:.5;transform:scale(2)}}
+.hero h1{font-size:3rem;font-weight:800;color:#fff;letter-spacing:-.025em;line-height:1.1;margin-bottom:24px}
+.hero h1 span{background:linear-gradient(to right,#fb923c,#ea580c);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+@media(min-width:768px){.hero h1{font-size:4.5rem}}
+.hero p{font-size:1.125rem;color:#a1a1aa;margin-bottom:40px;max-width:576px;line-height:1.625}
+@media(min-width:768px){.hero p{font-size:1.25rem}}
+.hero-buttons{display:flex;flex-direction:column;gap:16px}
+@media(min-width:640px){.hero-buttons{flex-direction:row}}
+.hero-buttons .btn-primary,.hero-buttons .btn-secondary{display:inline-flex;align-items:center;justify-content:center;padding:16px 32px;border-radius:8px;font-size:1.125rem;font-weight:600;text-decoration:none;transition:all .2s}
+.hero-buttons .btn-primary{background:#f97316;color:#fff;box-shadow:0 10px 15px -3px rgba(249,115,22,.25);gap:8px}
+.hero-buttons .btn-primary:hover{background:#fb923c;box-shadow:0 10px 15px -3px rgba(249,115,22,.4);transform:scale(.98)}
+.hero-buttons .btn-primary svg{width:20px;height:20px}
+.hero-buttons .btn-secondary{background:rgba(39,39,42,.5);color:#fff;border:1px solid #3f3f46;gap:8px;backdrop-filter:blur(4px)}
+.hero-buttons .btn-secondary:hover{background:#27272a}
+
+/* Sections */
+.section{padding:96px 0}
+.section-inner{max-width:1280px;margin:0 auto;padding:0 24px}
+
+/* About */
+.about{background:#fafafa;position:relative;z-index:20}
+.about .grid{display:grid;grid-template-columns:1fr;gap:64px;align-items:center}
+@media(min-width:1024px){.about .grid{grid-template-columns:1fr 1fr}}
+.about h2{font-size:1.875rem;font-weight:700;color:#18181b;margin-bottom:24px;letter-spacing:-.025em}
+@media(min-width:768px){.about h2{font-size:2.25rem}}
+.about p{font-size:1.125rem;color:#52525b;margin-bottom:32px;line-height:1.625}
+.about .stats{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.about .stat{border-left:2px solid #f97316;padding-left:16px}
+.about .stat .num{font-size:2.25rem;font-weight:800;color:#18181b;margin-bottom:4px}
+.about .stat .lbl{font-size:.875rem;font-weight:500;color:#71717a;text-transform:uppercase;letter-spacing:.05em}
+.about .image-wrap{position:relative}
+.about .image-wrap .img{aspect-ratio:4/3;border-radius:16px;overflow:hidden;box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}
+.about .image-wrap .img img{width:100%;height:100%;object-fit:cover}
+.about .image-wrap .card{position:absolute;bottom:-24px;left:-24px;background:#18181b;color:#fff;padding:24px;border-radius:12px;box-shadow:0 10px 15px -3px rgba(0,0,0,.1);max-width:280px;display:none}
+@media(min-width:768px){.about .image-wrap .card{display:block}}
+.about .image-wrap .card .header{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.about .image-wrap .card .header svg{width:32px;height:32px;color:#f97316}
+.about .image-wrap .card .header span{font-size:1.125rem;font-weight:700}
+.about .image-wrap .card p{font-size:.875rem;color:#a1a1aa;margin-bottom:0}
+
+/* Services */
+.services{background:#e4e4e7;position:relative}
+.services .header{text-align:center;max-width:768px;margin:0 auto 64px}
+.services .header h2{font-size:1.875rem;font-weight:700;color:#18181b;margin-bottom:16px;letter-spacing:-.025em}
+@media(min-width:768px){.services .header h2{font-size:2.25rem}}
+.services .header p{font-size:1.125rem;color:#52525b}
+.services .grid{display:grid;grid-template-columns:1fr;gap:32px}
+@media(min-width:768px){.services .grid{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.services .grid{grid-template-columns:1fr 1fr 1fr}}
+.service-card{background:#fff;border-radius:16px;padding:32px;box-shadow:0 1px 2px rgba(0,0,0,.05);border:1px solid rgba(228,228,231,.6);transition:all .3s}
+.service-card:hover{box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1)}
+.service-card .icon{width:56px;height:56px;border-radius:12px;background:#fff7ed;display:flex;align-items:center;justify-content:center;margin-bottom:24px;transition:all .3s}
+.service-card:hover .icon{background:#f97316}
+.service-card .icon svg{width:28px;height:28px;color:#f97316;transition:all .3s}
+.service-card:hover .icon svg{color:#fff}
+.service-card h3{font-size:1.25rem;font-weight:700;color:#18181b;margin-bottom:12px}
+.service-card p{color:#52525b;line-height:1.625}
+
+/* Portfolio */
+.portfolio{background:#09090b;color:#fff}
+.portfolio .top{display:flex;flex-direction:column;gap:24px;margin-bottom:48px}
+@media(min-width:768px){.portfolio .top{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+.portfolio .top h2{font-size:1.875rem;font-weight:700;letter-spacing:-.025em;margin-bottom:16px}
+@media(min-width:768px){.portfolio .top h2{font-size:2.25rem}}
+.portfolio .top p{font-size:1.125rem;color:#a1a1aa}
+.portfolio .top .link{display:inline-flex;align-items:center;color:#f97316;font-weight:600;text-decoration:none;gap:8px;transition:color .2s}
+.portfolio .top .link:hover{color:#fb923c}
+.portfolio .grid{display:grid;grid-template-columns:1fr;gap:32px}
+@media(min-width:768px){.portfolio .grid{grid-template-columns:1fr 1fr 1fr}}
+.project-card{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#18181b;cursor:pointer}
+.project-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s;opacity:.8}
+.project-card:hover img{transform:scale(1.1);opacity:1}
+.project-card .overlay{position:absolute;inset:0;background:linear-gradient(to top,#09090b,rgba(9,9,11,.4),transparent);opacity:.9}
+.project-card .info{position:absolute;bottom:0;left:0;right:0;padding:32px;transform:translateY(16px);transition:transform .3s}
+.project-card:hover .info{transform:translateY(0)}
+.project-card .info .tag{color:#f97316;font-size:.875rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.project-card .info h3{font-size:1.5rem;font-weight:700}
+
+/* Contact CTA */
+.cta-section{background:#fafafa;padding:96px 0;position:relative;z-index:20}
+.cta-section .inner{max-width:768px;margin:0 auto;padding:0 24px;text-align:center}
+.cta-section h2{font-size:1.875rem;font-weight:700;color:#18181b;margin-bottom:16px;letter-spacing:-.025em}
+@media(min-width:768px){.cta-section h2{font-size:2.25rem}}
+.cta-section p{font-size:1.125rem;color:#52525b;margin-bottom:40px;line-height:1.625}
+.cta-section .btn{display:inline-flex;align-items:center;gap:8px;background:#f97316;color:#fff;padding:16px 40px;border-radius:8px;font-size:1.125rem;font-weight:600;text-decoration:none;box-shadow:0 10px 15px -3px rgba(249,115,22,.25);transition:all .2s}
+.cta-section .btn:hover{background:#fb923c;box-shadow:0 10px 15px -3px rgba(249,115,22,.4);transform:scale(.98)}
+
+/* Footer */
+footer{background:#09090b;color:#a1a1aa;padding:48px 0;text-align:center;font-size:.875rem}
+footer .brand{color:#fff;font-size:1.125rem;font-weight:700;margin-bottom:8px}
+footer p{margin-bottom:4px}
+
+/* Mobile nav */
+.mobile-menu-btn{display:block;color:#a1a1aa;background:none;border:none;cursor:pointer;padding:4px}
+.mobile-menu-btn svg{width:24px;height:24px}
+@media(min-width:768px){.mobile-menu-btn{display:none}}
+
+/* Responsive */
+@media(max-width:767px){
+  header nav{display:none}
+  .about .image-wrap .card{display:none}
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="inner">
+    <div class="logo">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="8" fill="#27272a"/><text x="20" y="26" text-anchor="middle" fill="#f97316" font-size="20" font-weight="bold" font-family="system-ui">🐑</text></svg>
+      <span>La Oveja Industrial</span>
+    </div>
+    <nav>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="https://wa.me/5493492589989" target="_blank" class="btn-contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        Contactar
+      </a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="gradient"></div>
+    <div class="image"></div>
+    <div class="fade"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Servicio de emergencia 24hs
+      </div>
+      <h1>Soluciones <span>Industriales</span> de Alto Rendimiento</h1>
+      <p>Especialistas en pintura, impermeabilización y mantenimiento para consorcios, empresas e industrias. Calidad técnica y respuesta inmediata.</p>
+      <div class="hero-buttons">
+        <a href="https://wa.me/5493492589989" target="_blank" class="btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+          Solicitar Presupuesto
+        </a>
+        <a href="#servicios" class="btn-secondary">Ver Servicios</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros" class="section about">
+  <div class="section-inner">
+    <div class="grid">
+      <div>
+        <h2>Experiencia que respalda cada proyecto</h2>
+        <p>En La Oveja Industrial entendemos que el tiempo y la durabilidad son fundamentales para tu negocio. Nuestro equipo técnico utiliza materiales de primera línea y protocolos estrictos para garantizar resultados que superan las expectativas.</p>
+        <div class="stats">
+          <div class="stat"><div class="num">100+</div><div class="lbl">Trabajos Completados</div></div>
+          <div class="stat"><div class="num">24hs</div><div class="lbl">Tiempo de Respuesta</div></div>
+          <div class="stat"><div class="num">15</div><div class="lbl">Años de Experiencia</div></div>
+          <div class="stat"><div class="num">100%</div><div class="lbl">Garantía de Obra</div></div>
+        </div>
+      </div>
+      <div class="image-wrap">
+        <div class="img">
+          <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=800&auto=format&fit=crop" alt="Equipo de trabajo industrial" loading="lazy">
+        </div>
+        <div class="card">
+          <div class="header">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+            <span>Seguridad Total</span>
+          </div>
+          <p>Personal asegurado y capacitado bajo normas de seguridad vigentes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="section services">
+  <div class="section-inner">
+    <div class="header">
+      <h2>Nuestros Servicios</h2>
+      <p>Soluciones integrales adaptadas a las exigencias de cada sector, utilizando tecnología y materiales de vanguardia.</p>
+    </div>
+    <div class="grid">
+      <div class="service-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 11-8-8-8.6 8.6a2 2 0 0 0 0 2.8l5.2 5.2c.8.8 2 .8 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 1.7-2.4 2-4 .3 1.6 2 2.4 2 4Z"/></svg></div>
+        <h3>Pintura Industrial</h3>
+        <p>Aplicación de recubrimientos especiales para naves industriales, silos y estructuras metálicas con equipos airless de alto rendimiento.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg></div>
+        <h3>Impermeabilización</h3>
+        <p>Sistemas avanzados de poliuretano y membranas líquidas para techos, terrazas y muros con garantía de estanqueidad.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Mantenimiento Integral</h3>
+        <p>Planes preventivos y correctivos para consorcios y empresas. Solución rápida a patologías constructivas.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M14 6a6 6 0 0 1 6 6v3"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><rect x="2" y="15" width="20" height="4" rx="1"/></svg></div>
+        <h3>Tratamientos Anticorrosivos</h3>
+        <p>Preparación de superficies y esquemas de pintura específicos para ambientes agresivos y estructuras expuestas.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Pintura Epoxi</h3>
+        <p>Revestimientos de alta resistencia para pisos industriales, laboratorios, hospitales y áreas de alto tránsito.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></svg></div>
+        <h3>Restauración de Fachadas</h3>
+        <p>Hidrolavado, reparación de fisuras y pintura exterior en altura cumpliendo todas las normativas de seguridad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio" class="section portfolio">
+  <div class="section-inner">
+    <div class="top">
+      <div>
+        <h2>Proyectos Destacados</h2>
+        <p>Conocé algunos de los trabajos que demuestran nuestro compromiso con la calidad y el detalle.</p>
+      </div>
+      <a href="https://wa.me/5493492589989" target="_blank" class="link">
+        Consultar por tu proyecto
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="grid">
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1535893490930-b9310ed4e4bf?q=80&w=800&auto=format&fit=crop" alt="Planta Industrial Metalúrgica" loading="lazy">
+        <div class="overlay"></div>
+        <div class="info">
+          <div class="tag">Pintura Epoxi y Anticorrosivo</div>
+          <h3>Planta Industrial Metalúrgica</h3>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1674485169641-bcb2bf6f1df9?q=80&w=800&auto=format&fit=crop" alt="Complejo Residencial" loading="lazy">
+        <div class="overlay"></div>
+        <div class="info">
+          <div class="tag">Impermeabilización y Pintura</div>
+          <h3>Complejo Residencial</h3>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800&auto=format&fit=crop" alt="Nave Industrial" loading="lazy">
+        <div class="overlay"></div>
+        <div class="info">
+          <div class="tag">Mantenimiento Integral</div>
+          <h3>Nave Industrial</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="inner">
+    <h2>¿Tenés un proyecto en mente?</h2>
+    <p>Consultá sin compromiso. Te asesoramos y cotizamos tu proyecto en el día.</p>
+    <a href="https://wa.me/5493492589989" target="_blank" class="btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:20px;height:20px"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+      WhatsApp — +54 9 3492 589989
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="section-inner">
+    <div class="brand">🐑 La Oveja Industrial</div>
+    <p>Soluciones de Pintura y Mantenimiento</p>
+    <p style="margin-top:24px;color:#52525b">© 2026 La Oveja Industrial. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+// Header scroll effect
+const header = document.getElementById('header');
+let ticking = false;
+window.addEventListener('scroll', () => {
+  if (!ticking) {
+    window.requestAnimationFrame(() => {
+      header.classList.toggle('scrolled', window.scrollY > 50);
+      ticking = false;
+    });
+    ticking = true;
+  }
+});
+</script>
+
+</body>
+</html>
